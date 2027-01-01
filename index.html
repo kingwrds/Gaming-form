@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Gamer sign-up form</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="signup-layout">
+    <aside class="brand-panel" aria-labelledby="brand-heading">
+      <a class="brand-logo" href="#" aria-label="NEONCORE home">
+        <img src="./assets/images/logo.svg" alt="NEONCORE">
+      </a>
+
+      <div class="brand-intro">
+        <p class="brand-kicker">Join the nexus</p>
+        <h1 id="brand-heading">Initialize your NEONCORE identity</h1>
+      </div>
+
+      <section class="operator-panel" aria-labelledby="operator-heading">
+        <header class="operator-header">
+          <h2 id="operator-heading">Operator ID</h2>
+          <p id="operator-progress" aria-live="polite">[0]/5 ready</p>
+          <p id="operator-callsign" aria-live="polite">Unassigned</p>
+        </header>
+
+        <ul class="operator-status-list" aria-label="Account setup status">
+          <li data-status-field="callsign">
+            <span>Callsign</span>
+            <span class="operator-status" aria-live="polite">Pending</span>
+            <span class="operator-fault" aria-live="polite" hidden></span>
+          </li>
+          <li data-status-field="email">
+            <span>Email</span>
+            <span class="operator-status" aria-live="polite">Pending</span>
+            <span class="operator-fault" aria-live="polite" hidden></span>
+          </li>
+          <li data-status-field="password">
+            <span>Password</span>
+            <span class="operator-status" aria-live="polite">Pending</span>
+            <span class="operator-fault" aria-live="polite" hidden></span>
+          </li>
+          <li data-status-field="confirm-password">
+            <span>Confirm</span>
+            <span class="operator-status" aria-live="polite">Pending</span>
+            <span class="operator-fault" aria-live="polite" hidden></span>
+          </li>
+          <li data-status-field="terms">
+            <span>Terms</span>
+            <span class="operator-status" aria-live="polite">Pending</span>
+            <span class="operator-fault" aria-live="polite" hidden></span>
+          </li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="form-panel" id="signup-view" aria-labelledby="form-heading">
+      <header class="form-header">
+        <h2 id="form-heading">New operator</h2>
+        <p class="required-note">All fields required</p>
+        <p class="required-note-mobile">All required</p>
+      </header>
+
+      <p class="form-announcement" id="form-announcement" aria-live="polite" aria-atomic="true"></p>
+
+      <form id="signup-form" novalidate>
+        <div class="form-field" data-field="callsign">
+          <label for="callsign">Callsign</label>
+          <input
+            id="callsign"
+            name="callsign"
+            type="text"
+            placeholder="e.g. Vortex_07"
+            autocomplete="nickname"
+            minlength="3"
+            maxlength="20"
+            pattern="[A-Za-z0-9_-]+"
+            aria-describedby="callsign-hint callsign-error callsign-messages"
+            aria-invalid="false"
+            required
+          >
+          <p class="field-hint" id="callsign-hint">3–20 characters: letters, numbers, _ or -</p>
+          <p class="field-error" id="callsign-error" aria-live="polite" hidden>Enter a callsign</p>
+          <ul class="validation-messages" id="callsign-messages" hidden>
+            <li>Use at least 3 characters</li>
+            <li>Use 20 characters or fewer</li>
+            <li>Use letters, numbers, _ or - only</li>
+          </ul>
+        </div>
+
+        <div class="form-field" data-field="email">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            aria-describedby="email-error email-messages"
+            aria-invalid="false"
+            required
+          >
+          <p class="field-error" id="email-error" aria-live="polite" hidden>Enter your email</p>
+          <ul class="validation-messages" id="email-messages" hidden>
+            <li>Enter a valid email, like you@example.com</li>
+          </ul>
+        </div>
+
+        <div class="form-field" data-field="password">
+          <label for="password">Password</label>
+          <div class="password-input-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              aria-describedby="password-hint password-strength-label password-error password-messages"
+              aria-invalid="false"
+              required
+            >
+            <button
+              class="password-toggle"
+              type="button"
+              aria-label="Show password"
+              aria-controls="password"
+              aria-pressed="false"
+            >
+              <img src="./assets/images/icon-eye.svg" alt="">
+            </button>
+          </div>
+          <p class="field-hint" id="password-hint">At least 8 characters</p>
+          <div class="password-strength">
+            <span class="strength-meter" id="password-strength-meter" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="No password entered">
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+            </span>
+            <output id="password-strength-label" for="password" aria-live="polite"></output>
+          </div>
+          <p class="field-error" id="password-error" aria-live="polite" hidden>Enter a password</p>
+          <ul class="validation-messages" id="password-messages" hidden>
+            <li>Use at least 8 characters</li>
+          </ul>
+        </div>
+
+        <div class="form-field" data-field="confirm-password">
+          <label for="confirm-password">Confirm password</label>
+          <div class="password-input-wrap">
+            <input
+              id="confirm-password"
+              name="confirmPassword"
+              type="password"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+              aria-describedby="confirm-password-error confirm-password-messages"
+              aria-invalid="false"
+              required
+            >
+            <button
+              class="password-toggle"
+              type="button"
+              aria-label="Show password"
+              aria-controls="confirm-password"
+              aria-pressed="false"
+            >
+              <img src="./assets/images/icon-eye.svg" alt="">
+            </button>
+          </div>
+          <p class="field-error" id="confirm-password-error" aria-live="polite" hidden>Passwords don't match</p>
+          <ul class="validation-messages" id="confirm-password-messages" hidden>
+            <li>Passwords don't match</li>
+          </ul>
+        </div>
+
+        <div class="form-field terms-field" data-field="terms">
+          <div class="terms-control">
+            <input
+              id="terms"
+              name="terms"
+              type="checkbox"
+              aria-describedby="terms-error"
+              aria-invalid="false"
+              required
+            >
+            <label for="terms">I accept the Terms and Privacy Policy.</label>
+          </div>
+          <p class="field-error" id="terms-error" aria-live="polite" hidden>Accept the terms to continue</p>
+        </div>
+
+        <button class="submit-button" id="submit-button" type="submit" aria-busy="false">
+          <span class="submit-label">Initialize account</span>
+          <span class="submit-loading" hidden>Transmitting_</span>
+        </button>
+      </form>
+
+      <p class="login-prompt">Already an operator? <a href="#login">Log in</a></p>
+    </section>
+
+    <section class="success-panel" id="signup-success" aria-labelledby="success-heading" tabindex="-1" hidden>
+      <p class="success-kicker">Handshake complete</p>
+      <h2 id="success-heading">Operator <span id="success-callsign">[callsign]</span> provisioned. Your account is ready.</h2>
+      <a class="success-login-link" href="#login">Continue to log in</a>
+    </section>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+</body>
+</html>
