@@ -1,3 +1,20 @@
+## Project Description
+
+NEONCORE is a futuristic gamer sign-up form built as a Frontend Mentor challenge. It features a responsive dark-themed interface with custom typography, interactive form validation, password strength detection, password visibility controls, and a success screen.
+
+The project was developed using AI-assisted coding, with a focus on responsive design, accessibility, and clean code.
+
+
+## Technologies Used
+
+- HTML5 – Page structure and form elements.
+- CSS3 – Styling, responsive layouts, animations and custom fonts.
+- JavaScript – Form validation, password strength detection, interactive controls and DOM manipulation.
+- Git and GitHub – Version control and project hosting.
+- GitHub Copilot – AI-assisted code generation.
+
+
+
 # Frontend Mentor - Gamer sign-up form
 
 ![Design preview for the Gamer sign-up form coding challenge](./preview.jpg)
